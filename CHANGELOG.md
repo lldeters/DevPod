@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.2.8 (2026-12-02)
+
+Security updates of the development tooling. The extension itself is unchanged: neither package is
+part of the bundle or the VSIX.
+
+- `cross-spawn` 7.1.2 (#23), used by ESLint:
+  [GHSA-ghv9-86vm-4v8m](https://github.com/advisories/GHSA-ghv9-86vm-4v8m) (critical), command
+  injection on Windows when a batch file is started.
+- `glob` 14.0.7 (#23), used by `@vscode/vsce`, pinned with `overrides` (now `^14.0.6`):
+  [GHSA-qxr8-q827-836c](https://github.com/advisories/GHSA-qxr8-q827-836c) (moderate), `ignore`
+  patterns had no limit on brace expansion (denial of service).
+
 ## 0.2.7 (2026-11-23)
 
 Fixes an _Attach to Kiro_ that seemed to load forever: with kubectl in WSL and a kubeconfig whose

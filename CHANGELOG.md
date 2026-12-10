@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.2.9 (2026-12-10)
+
+Security updates of the development tooling. The extension itself is unchanged: none of these
+packages is part of the bundle. The VSIX is now built with `@vscode/vsce` 4.
+
+- `minimatch` 11.0.10 (#27), used by ESLint and `@vscode/vsce`, pinned with `overrides` (now
+  `^11.0.8`): [GHSA-cf2h-pxjq-68xw](https://github.com/advisories/GHSA-cf2h-pxjq-68xw) (high),
+  [GHSA-hqmv-qgp3-jx75](https://github.com/advisories/GHSA-hqmv-qgp3-jx75) and
+  [GHSA-c859-jr93-m5j4](https://github.com/advisories/GHSA-c859-jr93-m5j4) (moderate).
+- `@vscode/vsce` 4.0.0 and `ovsx` 1.3.0 (#28), which drop `cheerio` and with it `css-what` 6.2.2:
+  [GHSA-4x64-245j-54h4](https://github.com/advisories/GHSA-4x64-245j-54h4),
+  [GHSA-2xp8-p559-r942](https://github.com/advisories/GHSA-2xp8-p559-r942) and
+  [GHSA-9j36-46c5-8qff](https://github.com/advisories/GHSA-9j36-46c5-8qff) (moderate), CSS
+  injection and stack exhaustion when parsing untrusted selectors. Both tools need Node.js 22.
+
 ## 0.2.8 (2026-12-02)
 
 Security updates of the development tooling. The extension itself is unchanged: neither package is

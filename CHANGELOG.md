@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.2.10 (2026-12-17)
+
+Security updates of the development tooling. The extension itself is unchanged: neither package is
+part of the bundle.
+
+- `vite` 8.3.7 (#30), used by Vitest for the tests:
+  [GHSA-p4f5-76q4-ffq7](https://github.com/advisories/GHSA-p4f5-76q4-ffq7) (critical), code
+  execution through a Vite dev server that is reachable over the network. The project starts no
+  dev server.
+- `semver` 7.8.6 (#30), used by `@vscode/vsce`, `ovsx` and ESLint:
+  [GHSA-rfgr-cjwv-66j6](https://github.com/advisories/GHSA-rfgr-cjwv-66j6) (moderate), a ReDoS
+  when parsing ranges.
+
 ## 0.2.9 (2026-12-10)
 
 Security updates of the development tooling. The extension itself is unchanged: none of these
